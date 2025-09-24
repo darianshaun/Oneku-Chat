@@ -12,12 +12,20 @@ const connectDB = require('./db');
 const app = express();
 
 const server = http.createServer(app);
+
 const io = socketIo(server, {
   cors: {
-    origin: "http://localhost:3000", // frontend
-    methods: ["GET", "POST"]
+    origin: [
+      "http://localhost:3000",
+      "http://localhost:5173",
+      "https://onekuchat-frontend.vercel.app",
+      "https://onekuchat.onrender.com"
+    ],
+    methods: ["GET", "POST"],
+    credentials: true
   }
 });
+
 
 // Middleware
 app.use(cors());
